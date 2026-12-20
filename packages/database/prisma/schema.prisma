@@ -1,0 +1,15 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// Technical infrastructure model required by Prisma 6 to generate Prisma Client
+// when no business models exist yet. Do not add business models in Phase 0.
+model SystemHealth {
+  id        Int      @id @default(autoincrement())
+  checkedAt DateTime @default(now())
+}

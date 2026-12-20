@@ -1,0 +1,42 @@
+{
+  "name": "@akdm/api",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "nest build",
+    "dev": "nest start --watch",
+    "start": "node dist/main",
+    "lint": "eslint src/",
+    "typecheck": "tsc --noEmit",
+    "test": "jest",
+    "test:cov": "jest --coverage",
+    "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
+  },
+  "dependencies": {
+    "@akdm/database": "workspace:*",
+    "@akdm/shared-types": "workspace:*",
+    "@akdm/validation": "workspace:*",
+    "@nestjs/common": "11.0.11",
+    "@nestjs/config": "4.0.2",
+    "@nestjs/core": "11.0.11",
+    "@nestjs/platform-express": "11.0.11",
+    "@nestjs/swagger": "11.0.7",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.14.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.2"
+  },
+  "devDependencies": {
+    "@akdm/eslint-config": "workspace:*",
+    "@akdm/typescript-config": "workspace:*",
+    "@nestjs/cli": "11.0.5",
+    "@nestjs/testing": "11.0.11",
+    "@types/express": "5.0.0",
+    "@types/jest": "29.5.14",
+    "@types/node": "22.13.10",
+    "eslint": "9.22.0",
+    "jest": "29.7.0",
+    "ts-jest": "29.2.6",
+    "typescript": "5.8.2"
+  }
+}
