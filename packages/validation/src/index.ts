@@ -13,4 +13,9 @@ export const idParamSchema = z.object({
 
 export type IdParam = z.infer<typeof idParamSchema>;
 
+export const adminPasswordSchema = z
+  .string()
+  .min(12, 'Password must be at least 12 characters')
+  .max(128, 'Password must not exceed 128 characters');
+
 export { z };

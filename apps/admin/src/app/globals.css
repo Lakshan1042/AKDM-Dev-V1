@@ -1,2 +1,15 @@
 @import "tailwindcss";
 @source "../../../packages/ui/src";
+
+:root {
+  --akdm-forest: #14532d;
+  --akdm-leaf: #78a85a;
+  --akdm-cream: #f5f7ef;
+  --akdm-white: #ffffff;
+  --akdm-charcoal: #1f2937;
+}
+
+body {
+  background-color: var(--akdm-cream);
+  color: var(--akdm-charcoal);
+}

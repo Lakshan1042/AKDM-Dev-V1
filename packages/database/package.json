@@ -19,10 +19,12 @@
     "db:migrate:deploy": "prisma migrate deploy",
     "db:push": "prisma db push",
     "db:studio": "prisma studio",
+    "db:seed": "node --experimental-strip-types prisma/seed.ts",
     "clean": "node -e \"require('fs').rmSync('dist', { recursive: true, force: true })\""
   },
   "dependencies": {
-    "@prisma/client": "6.5.0"
+    "@prisma/client": "6.5.0",
+    "argon2": "^0.45.3"
   },
   "devDependencies": {
     "@akdm/eslint-config": "workspace:*",
