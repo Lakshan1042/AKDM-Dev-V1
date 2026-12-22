@@ -24,3 +24,28 @@ export interface HealthCheckResult {
     latencyMs?: number;
   };
 }
+
+export type AdminRoleType = 'SUPER_ADMIN' | 'ADMIN';
+export type AccountStatusType = 'ACTIVE' | 'INACTIVE' | 'SUSPENDED';
+
+export interface AdminProfile {
+  id: string;
+  email: string;
+  fullName: string;
+  role: AdminRoleType;
+  status: AccountStatusType;
+  mustChangePassword: boolean;
+  lastLoginAt: string | null;
+  createdAt: string;
+}
+
+export interface AdminLoginResponse {
+  admin: AdminProfile;
+  mustChangePassword: boolean;
+}
+
+export interface AdminTemporaryPasswordResponse {
+  admin: AdminProfile;
+  temporaryPassword: string;
+  expiresAt: string;
+}

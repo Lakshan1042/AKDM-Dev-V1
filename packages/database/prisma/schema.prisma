@@ -7,9 +7,71 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-// Technical infrastructure model required by Prisma 6 to generate Prisma Client
-// when no business models exist yet. Do not add business models in Phase 0.
-model SystemHealth {
-  id        Int      @id @default(autoincrement())
-  checkedAt DateTime @default(now())
+enum AdminRole {
+  SUPER_ADMIN
+  ADMIN
+}
+
+enum AccountStatus {
+  ACTIVE
+  INACTIVE
+  SUSPENDED
+}
+
+model AdminUser {
+  id                    String        @id @default(cuid())
+  email                 String        @unique
+  passwordHash          String
+  fullName              String
+  role                  AdminRole     @default(ADMIN)
+  status                AccountStatus @default(ACTIVE)
+  mustChangePassword    Boolean       @default(false)
+  tempPasswordExpiresAt DateTime?
+  lastLoginAt           DateTime?
+  failedLoginAttempts   Int           @default(0)
+  lockedUntil           DateTime?
+  createdById           String?
+  createdBy             AdminUser?    @relation("AdminCreatedBy", fields: [createdById], references: [id], onDelete: SetNull)
+  createdAdmins         AdminUser[]   @relation("AdminCreatedBy")
+  sessions              AdminSession[]
+  actorAuditLogs        AdminAuditLog[] @relation("AuditActor")
+  targetAuditLogs       AdminAuditLog[] @relation("AuditTarget")
+  createdAt             DateTime      @default(now())
+  updatedAt             DateTime      @updatedAt
+
+  @@index([role, status])
+}
+
+model AdminSession {
+  id               String    @id @default(cuid())
+  familyId         String
+  adminUserId      String
+  adminUser        AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+  refreshTokenHash String    @unique
+  userAgent        String?   @db.VarChar(512)
+  ipAddress        String?   @db.VarChar(64)
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  revokedReason    String?   @db.VarChar(128)
+  createdAt        DateTime  @default(now())
+
+  @@index([adminUserId, revokedAt])
+  @@index([familyId])
+}
+
+model AdminAuditLog {
+  id                String     @id @default(cuid())
+  actorAdminUserId  String?
+  actorAdminUser    AdminUser? @relation("AuditActor", fields: [actorAdminUserId], references: [id], onDelete: SetNull)
+  targetAdminUserId String?
+  targetAdminUser   AdminUser? @relation("AuditTarget", fields: [targetAdminUserId], references: [id], onDelete: SetNull)
+  action            String     @db.VarChar(64)
+  ipAddress         String?    @db.VarChar(64)
+  userAgent         String?    @db.VarChar(512)
+  metadata          Json?
+  createdAt         DateTime   @default(now())
+
+  @@index([actorAdminUserId])
+  @@index([targetAdminUserId])
+  @@index([action, createdAt])
 }
